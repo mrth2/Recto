@@ -1,0 +1,8 @@
+xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/DataContractTests
+
+Context: BaselineProfile.swift restored in Recto/Pipeline.
+
+Key pass lines:
+Test Suite 'DataContractTests' passed
+Executed 2 tests, with 0 failures (0 unexpected)
+** TEST SUCCEEDED **

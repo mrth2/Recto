@@ -1,0 +1,12 @@
+xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/DataContractTests
+
+Context: Temporarily moved Recto/Pipeline/BaselineProfile.swift out of build, then restored it after run.
+
+Key failure lines:
+error: Build input file cannot be found: '/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/Recto/Pipeline/BaselineProfile.swift'.
+Testing failed:
+** TEST FAILED **
+The following build commands failed:
+	SwiftDriver\ Compilation\ Requirements Recto normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Recto' from project 'Recto')
+	Testing project Recto with scheme Recto
+(2 failures)

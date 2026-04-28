@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		1FC8A4B3484B3CEF13B1375A /* MenuBarIconState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AFBF0B14BEB06EF8029A863 /* MenuBarIconState.swift */; };
 		2FF34CAB2F6C997C22C7648A /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 7B795077C17074EE806D1EDB /* SnapshotTesting */; };
+		2B2E5D4A16F84F2384AE7A11 /* Normalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2E5D4A16F84F2384AE7A10 /* Normalizer.swift */; };
+		31A7D1B2E4F64A129C0D5E11 /* DriftCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A7D1B2E4F64A129C0D5E10 /* DriftCalculatorTests.swift */; };
+		4876AF3F9F9E4AF79A2AC511 /* DriftCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4876AF3F9F9E4AF79A2AC510 /* DriftCalculator.swift */; };
 		576433581131EF655789FE0A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F553F910AA04FC4F3C4E08F2 /* AppDelegate.swift */; };
 		63A8F28D0DF56D74759455A2 /* DataContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C53A95CB8FD4C8D0F6EF0F87 /* DataContractTests.swift */; };
 		65DE554CA5062E3107E6C19A /* Frame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8181E53EA9395B7AF768AEA5 /* Frame.swift */; };
@@ -17,6 +20,7 @@
 		8E307AA3782131A029768404 /* LandmarkSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1FDB05088A4F59D317679A /* LandmarkSet.swift */; };
 		A7E9BC7B4014B8D6BA06D55F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5CC5D0BFAD7C146D8BC9F9 /* Theme.swift */; };
 		AC071FC0AF024D8DF07E1585 /* AppBootstrapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF77D9517D96D173BD6EF8C /* AppBootstrapTests.swift */; };
+		D2E8C4A7B91F4C23A5D7E811 /* NormalizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E8C4A7B91F4C23A5D7E810 /* NormalizerTests.swift */; };
 		B2CEFF72FB4601E9A8BB6542 /* LandmarkFixtureLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA90E7D287137558825C265 /* LandmarkFixtureLoader.swift */; };
 		BE4AE6ED5E344EA1ECB2200E /* RectoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19F5005FCBEE12526EB551B1 /* RectoApp.swift */; };
 		CB872EB419B93FD3F5323412 /* DriftMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCCCE900915DD2221947421 /* DriftMetrics.swift */; };
@@ -35,8 +39,11 @@
 
 /* Begin PBXFileReference section */
 		19F5005FCBEE12526EB551B1 /* RectoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectoApp.swift; sourceTree = "<group>"; };
+		2B2E5D4A16F84F2384AE7A10 /* Normalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Normalizer.swift; sourceTree = "<group>"; };
 		03FC7F7C3780E7DE1D9B5FB5 /* MonitoringSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringSnapshot.swift; sourceTree = "<group>"; };
+		31A7D1B2E4F64A129C0D5E10 /* DriftCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftCalculatorTests.swift; sourceTree = "<group>"; };
 		4CE28505252B3B9A09DBBDA7 /* Recto.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Recto.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4876AF3F9F9E4AF79A2AC510 /* DriftCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftCalculator.swift; sourceTree = "<group>"; };
 		5AA90E7D287137558825C265 /* LandmarkFixtureLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarkFixtureLoader.swift; sourceTree = "<group>"; };
 		7AFBF0B14BEB06EF8029A863 /* MenuBarIconState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIconState.swift; sourceTree = "<group>"; };
 		7DCCCE900915DD2221947421 /* DriftMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftMetrics.swift; sourceTree = "<group>"; };
@@ -48,6 +55,7 @@
 		ADF77D9517D96D173BD6EF8C /* AppBootstrapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBootstrapTests.swift; sourceTree = "<group>"; };
 		C53A95CB8FD4C8D0F6EF0F87 /* DataContractTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataContractTests.swift; sourceTree = "<group>"; };
 		C6E84964582890C331870E12 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D2E8C4A7B91F4C23A5D7E810 /* NormalizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NormalizerTests.swift; sourceTree = "<group>"; };
 		DD1FE203DB2F4FCB2C2B04D3 /* MonitoringState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringState.swift; sourceTree = "<group>"; };
 		F553F910AA04FC4F3C4E08F2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -111,6 +119,8 @@
 		AD62D6D5A387760DA5875A6B /* Pipeline */ = {
 			isa = PBXGroup;
 			children = (
+				D2E8C4A7B91F4C23A5D7E810 /* NormalizerTests.swift */,
+				31A7D1B2E4F64A129C0D5E10 /* DriftCalculatorTests.swift */,
 				C53A95CB8FD4C8D0F6EF0F87 /* DataContractTests.swift */,
 			);
 			path = Pipeline;
@@ -120,6 +130,8 @@
 			isa = PBXGroup;
 			children = (
 				918B538F82373181F5FA281A /* BaselineProfile.swift */,
+				2B2E5D4A16F84F2384AE7A10 /* Normalizer.swift */,
+				4876AF3F9F9E4AF79A2AC510 /* DriftCalculator.swift */,
 				7DCCCE900915DD2221947421 /* DriftMetrics.swift */,
 			);
 			path = Pipeline;
@@ -265,7 +277,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC071FC0AF024D8DF07E1585 /* AppBootstrapTests.swift in Sources */,
+				D2E8C4A7B91F4C23A5D7E811 /* NormalizerTests.swift in Sources */,
 				B2CEFF72FB4601E9A8BB6542 /* LandmarkFixtureLoader.swift in Sources */,
+				31A7D1B2E4F64A129C0D5E11 /* DriftCalculatorTests.swift in Sources */,
 				63A8F28D0DF56D74759455A2 /* DataContractTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -276,10 +290,12 @@
 			files = (
 				8219D45F59AF204BC7A4D6B2 /* BaselineProfile.swift in Sources */,
 				8E307AA3782131A029768404 /* LandmarkSet.swift in Sources */,
+				2B2E5D4A16F84F2384AE7A11 /* Normalizer.swift in Sources */,
 				65DE554CA5062E3107E6C19A /* Frame.swift in Sources */,
 				E577710081A6FC1C69D9DE69 /* MonitoringState.swift in Sources */,
 				859D3FC6F244DE95726D2851 /* MonitoringSnapshot.swift in Sources */,
 				CB872EB419B93FD3F5323412 /* DriftMetrics.swift in Sources */,
+				4876AF3F9F9E4AF79A2AC511 /* DriftCalculator.swift in Sources */,
 				576433581131EF655789FE0A /* AppDelegate.swift in Sources */,
 				1FC8A4B3484B3CEF13B1375A /* MenuBarIconState.swift in Sources */,
 				BE4AE6ED5E344EA1ECB2200E /* RectoApp.swift in Sources */,

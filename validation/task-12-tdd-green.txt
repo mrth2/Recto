@@ -1,4 +1,14 @@
 Command line invocation:
+    ./scripts/audit-release.sh
+
+Key output:
+RECTO measures posture drift using on-device Vision. Camera frames are processed in memory and discarded immediately.
+https://recto.hoatrinh.dev/appcast.xml
+SUPublicEDKey is not configured. Set Recto/Info.plist SUPublicEDKey to the output from ./bin/generate_keys before running release audit.
+
+Exit status: 1
+
+Command line invocation:
     xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' && ./scripts/audit-release.sh
 
 Key output:
@@ -6,6 +16,6 @@ Key output:
 Executed 50 tests, with 0 failures (0 unexpected)
 RECTO measures posture drift using on-device Vision. Camera frames are processed in memory and discarded immediately.
 https://recto.hoatrinh.dev/appcast.xml
-REPLACE_WITH_GENERATE_KEYS_OUTPUT
+SUPublicEDKey is not configured. Set Recto/Info.plist SUPublicEDKey to the output from ./bin/generate_keys before running release audit.
 
-Exit status: 0
+Exit status: 1

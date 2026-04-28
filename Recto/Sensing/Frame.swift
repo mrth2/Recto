@@ -12,8 +12,20 @@ struct Frame: @unchecked Sendable {
             kCVPixelBufferCGBitmapContextCompatibilityKey: true,
         ] as CFDictionary
         var buffer: CVPixelBuffer?
-        CVPixelBufferCreate(kCFAllocatorDefault, 2, 2, kCVPixelFormatType_32BGRA, attributes, &buffer)
-        return Frame(pixelBuffer: buffer!, timestamp: timestamp)
+        let status = CVPixelBufferCreate(
+            kCFAllocatorDefault,
+            2,
+            2,
+            kCVPixelFormatType_32BGRA,
+            attributes,
+            &buffer
+        )
+
+        guard status == kCVReturnSuccess, let pixelBuffer = buffer else {
+            fatalError("Frame.fixture failed to create CVPixelBuffer (status: \(status))")
+        }
+
+        return Frame(pixelBuffer: pixelBuffer, timestamp: timestamp)
     }
 #endif
 }

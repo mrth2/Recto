@@ -5,11 +5,12 @@ Resolve Package Graph
 
 
 Resolved source packages:
-  swift-syntax: https://github.com/swiftlang/swift-syntax @ 603.0.1
   xctest-dynamic-overlay: https://github.com/pointfreeco/xctest-dynamic-overlay @ 1.9.0
   swift-custom-dump: https://github.com/pointfreeco/swift-custom-dump @ 1.5.0
+  swift-syntax: https://github.com/swiftlang/swift-syntax @ 603.0.1
   swift-snapshot-testing: https://github.com/pointfreeco/swift-snapshot-testing @ 1.19.2
 
+2026-04-28 13:02:48.879 xcodebuild[88701:3943088] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
 ComputePackagePrebuildTargetDependencyGraph
 
 Prepare packages
@@ -82,8 +83,12 @@ Ld /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudi
 ExtractAppIntentsMetadata (in target 'RectoTests' from project 'Recto')
     cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
     /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name RectoTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk --xcode-version 17E202 --platform-family macOS --deployment-target 14.0 --bundle-identifier com.recto.app.tests --output /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/PlugIns/RectoTests.xctest/Contents/Resources --target-triple x86_64-apple-macos14.0 --binary-file /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/PlugIns/RectoTests.xctest/Contents/MacOS/RectoTests --dependency-file /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/Objects-normal/x86_64/RectoTests_dependency_info.dat --stringsdata-file /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/Objects-normal/x86_64/RectoTests.SwiftFileList --metadata-file-list /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/RectoTests.DependencyMetadataFileList --static-metadata-file-list /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/RectoTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/Objects-normal/x86_64/RectoTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-04-28 12:58:53.300 appintentsmetadataprocessor[87300:3923542] Starting appintentsmetadataprocessor export
-2026-04-28 12:58:53.303 appintentsmetadataprocessor[87300:3923542] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-04-28 13:02:51.118 appintentsmetadataprocessor[88735:3943338] Starting appintentsmetadataprocessor export
+2026-04-28 13:02:51.121 appintentsmetadataprocessor[88735:3943338] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+ProcessInfoPlistFile /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/PlugIns/RectoTests.xctest/Contents/Info.plist /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/empty-RectoTests.plist (in target 'RectoTests' from project 'Recto')
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
+    builtin-infoPlistUtility /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/RectoTests.build/empty-RectoTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -platform macosx -o /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/PlugIns/RectoTests.xctest/Contents/Info.plist
 
 CopySwiftLibs /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/PlugIns/RectoTests.xctest (in target 'RectoTests' from project 'Recto')
     cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
@@ -128,30 +133,39 @@ RegisterWithLaunchServices /Users/kyle/Library/Developer/Xcode/DerivedData/Recto
     cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
     /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app
 
-Test Suite 'Selected tests' started at 2026-04-28 12:58:54.775.
-Test Suite 'RectoTests.xctest' started at 2026-04-28 12:58:54.775.
-Test Suite 'MonitoringStateMachineTests' started at 2026-04-28 12:58:54.775.
+Test Suite 'Selected tests' started at 2026-04-28 13:02:52.695.
+Test Suite 'RectoTests.xctest' started at 2026-04-28 13:02:52.696.
+Test Suite 'MonitoringStateMachineTests' started at 2026-04-28 13:02:52.696.
 Test Case '-[RectoTests.MonitoringStateMachineTests testFailPermissionPublishesPermissionFailedSnapshotToStream]' started.
 Test Case '-[RectoTests.MonitoringStateMachineTests testFailPermissionPublishesPermissionFailedSnapshotToStream]' passed (0.002 seconds).
 Test Case '-[RectoTests.MonitoringStateMachineTests testFailPermissionTransitionsStateAndClearsMetrics]' started.
-/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/State/MonitoringStateMachineTests.swift:97: error: -[RectoTests.MonitoringStateMachineTests testFailPermissionTransitionsStateAndClearsMetrics] : XCTAssertEqual failed: ("permissionFailed") is not equal to ("monitoring")
-Test Case '-[RectoTests.MonitoringStateMachineTests testFailPermissionTransitionsStateAndClearsMetrics]' failed (0.121 seconds).
+Test Case '-[RectoTests.MonitoringStateMachineTests testFailPermissionTransitionsStateAndClearsMetrics]' passed (0.002 seconds).
 Test Case '-[RectoTests.MonitoringStateMachineTests testPauseClampsNegativeMinutesToNoAutoResume]' started.
-Test Case '-[RectoTests.MonitoringStateMachineTests testPauseClampsNegativeMinutesToNoAutoResume]' passed (0.001 seconds).
+Test Case '-[RectoTests.MonitoringStateMachineTests testPauseClampsNegativeMinutesToNoAutoResume]' passed (0.004 seconds).
 Test Case '-[RectoTests.MonitoringStateMachineTests testPauseRemainingIsClampedToZeroWhenResumeDateHasPassed]' started.
 Test Case '-[RectoTests.MonitoringStateMachineTests testPauseRemainingIsClampedToZeroWhenResumeDateHasPassed]' passed (0.001 seconds).
 Test Case '-[RectoTests.MonitoringStateMachineTests testPauseSetsAutoResumeDate]' started.
 Test Case '-[RectoTests.MonitoringStateMachineTests testPauseSetsAutoResumeDate]' passed (0.001 seconds).
+Test Case '-[RectoTests.MonitoringStateMachineTests testStartMonitoringRecoversFromPermissionFailedState]' started.
+Test Case '-[RectoTests.MonitoringStateMachineTests testStartMonitoringRecoversFromPermissionFailedState]' passed (0.001 seconds).
+Test Case '-[RectoTests.MonitoringStateMachineTests testStartMonitoringResumesFromPausedStateAndClearsPauseRemaining]' started.
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/State/MonitoringStateMachineTests.swift:108: error: -[RectoTests.MonitoringStateMachineTests testStartMonitoringResumesFromPausedStateAndClearsPauseRemaining] : XCTAssertEqual failed: ("monitoring") is not equal to ("paused(autoResumeAt: nil)")
+Test Case '-[RectoTests.MonitoringStateMachineTests testStartMonitoringResumesFromPausedStateAndClearsPauseRemaining]' failed (0.125 seconds).
 Test Case '-[RectoTests.MonitoringStateMachineTests testStreamBroadcastsUpdatesToMultipleSubscribers]' started.
-Test Case '-[RectoTests.MonitoringStateMachineTests testStreamBroadcastsUpdatesToMultipleSubscribers]' passed (0.005 seconds).
-Test Suite 'MonitoringStateMachineTests' failed at 2026-04-28 12:58:54.908.
-	 Executed 6 tests, with 1 failure (0 unexpected) in 0.131 (0.133) seconds
-Test Suite 'RectoTests.xctest' failed at 2026-04-28 12:58:54.908.
-	 Executed 6 tests, with 1 failure (0 unexpected) in 0.131 (0.133) seconds
-Test Suite 'Selected tests' failed at 2026-04-28 12:58:54.909.
-	 Executed 6 tests, with 1 failure (0 unexpected) in 0.131 (0.134) seconds
+Test Case '-[RectoTests.MonitoringStateMachineTests testStreamBroadcastsUpdatesToMultipleSubscribers]' passed (0.001 seconds).
+Test Suite 'MonitoringStateMachineTests' failed at 2026-04-28 13:02:52.835.
+	 Executed 8 tests, with 1 failure (0 unexpected) in 0.136 (0.139) seconds
+Test Suite 'RectoTests.xctest' failed at 2026-04-28 13:02:52.835.
+	 Executed 8 tests, with 1 failure (0 unexpected) in 0.136 (0.140) seconds
+Test Suite 'Selected tests' failed at 2026-04-28 13:02:52.836.
+	 Executed 8 tests, with 1 failure (0 unexpected) in 0.136 (0.141) seconds
+2026-04-28 13:02:57.973 xcodebuild[88701:3943088] [MT] IDETestOperationsObserverDebug: 6.590 elapsed -- Testing started completed.
+2026-04-28 13:02:57.973 xcodebuild[88701:3943088] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-04-28 13:02:57.973 xcodebuild[88701:3943088] [MT] IDETestOperationsObserverDebug: 6.590 sec, +6.590 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Logs/Test/Test-Recto-2026.04.28_12-58-51-+0700.xcresult
+	/Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Logs/Test/Test-Recto-2026.04.28_13-02-48-+0700.xcresult
+
+** TEST FAILED **
 
 Testing started

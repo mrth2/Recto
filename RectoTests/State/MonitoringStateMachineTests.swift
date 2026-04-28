@@ -98,6 +98,27 @@ final class MonitoringStateMachineTests: XCTestCase {
         XCTAssertNil(snapshot.metrics)
     }
 
+    func testStartMonitoringResumesFromPausedStateAndClearsPauseRemaining() async {
+        let machine = MonitoringStateMachine(now: { Date(timeIntervalSince1970: 1_713_912_000) })
+
+        await machine.pause(forMinutes: 30)
+        await machine.startMonitoring()
+        let snapshot = await machine.currentSnapshot()
+
+        XCTAssertEqual(snapshot.state, .monitoring)
+        XCTAssertNil(snapshot.pauseRemaining)
+    }
+
+    func testStartMonitoringRecoversFromPermissionFailedState() async {
+        let machine = MonitoringStateMachine(now: { Date(timeIntervalSince1970: 1_713_912_000) })
+
+        await machine.failPermission()
+        await machine.startMonitoring()
+        let snapshot = await machine.currentSnapshot()
+
+        XCTAssertEqual(snapshot.state, .monitoring)
+    }
+
     func testFailPermissionPublishesPermissionFailedSnapshotToStream() async {
         let machine = MonitoringStateMachine(now: { Date(timeIntervalSince1970: 1_713_912_000) })
 

@@ -34,8 +34,10 @@
 		A7E9BC7B4014B8D6BA06D55F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5CC5D0BFAD7C146D8BC9F9 /* Theme.swift */; };
 		D7E1A31A4B1C4D5590AFA331 /* CaptureSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E1A31A4B1C4D5590AFA330 /* CaptureSession.swift */; };
 		D7E1A31A4B1C4D5590AFA341 /* VisionInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E1A31A4B1C4D5590AFA340 /* VisionInference.swift */; };
+		D9F2A6B54C3846B7A1F8D202 /* PipelineCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F2A6B54C3846B7A1F8D201 /* PipelineCoordinator.swift */; };
 		D7E1A31A4B1C4D5590AFA301 /* CaptureSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E1A31A4B1C4D5590AFA300 /* CaptureSessionTests.swift */; };
 		D7E1A31A4B1C4D5590AFA311 /* VisionInferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7E1A31A4B1C4D5590AFA310 /* VisionInferenceTests.swift */; };
+		D9F2A6B54C3846B7A1F8D102 /* PipelineCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F2A6B54C3846B7A1F8D101 /* PipelineCoordinatorTests.swift */; };
 		AC071FC0AF024D8DF07E1585 /* AppBootstrapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF77D9517D96D173BD6EF8C /* AppBootstrapTests.swift */; };
 		D2E8C4A7B91F4C23A5D7E811 /* NormalizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E8C4A7B91F4C23A5D7E810 /* NormalizerTests.swift */; };
 		B2CEFF72FB4601E9A8BB6542 /* LandmarkFixtureLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA90E7D287137558825C265 /* LandmarkFixtureLoader.swift */; };
@@ -88,6 +90,8 @@
 		D2E8C4A7B91F4C23A5D7E810 /* NormalizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NormalizerTests.swift; sourceTree = "<group>"; };
 		D7E1A31A4B1C4D5590AFA300 /* CaptureSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSessionTests.swift; sourceTree = "<group>"; };
 		D7E1A31A4B1C4D5590AFA310 /* VisionInferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionInferenceTests.swift; sourceTree = "<group>"; };
+		D9F2A6B54C3846B7A1F8D101 /* PipelineCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipelineCoordinatorTests.swift; sourceTree = "<group>"; };
+		D9F2A6B54C3846B7A1F8D201 /* PipelineCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipelineCoordinator.swift; sourceTree = "<group>"; };
 		D7E1A31A4B1C4D5590AFA330 /* CaptureSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSession.swift; sourceTree = "<group>"; };
 		D7E1A31A4B1C4D5590AFA340 /* VisionInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionInference.swift; sourceTree = "<group>"; };
 		DD1FE203DB2F4FCB2C2B04D3 /* MonitoringState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringState.swift; sourceTree = "<group>"; };
@@ -168,6 +172,7 @@
 				D2E8C4A7B91F4C23A5D7E810 /* NormalizerTests.swift */,
 				31A7D1B2E4F64A129C0D5E10 /* DriftCalculatorTests.swift */,
 				33D8A0E8B7C2431A91A8D100 /* ConfidenceScorerTests.swift */,
+				D9F2A6B54C3846B7A1F8D101 /* PipelineCoordinatorTests.swift */,
 				33D8A0E8B7C2431A91A8D110 /* SmootherTests.swift */,
 				C53A95CB8FD4C8D0F6EF0F87 /* DataContractTests.swift */,
 			);
@@ -208,6 +213,7 @@
 				2B2E5D4A16F84F2384AE7A10 /* Normalizer.swift */,
 				4876AF3F9F9E4AF79A2AC510 /* DriftCalculator.swift */,
 				33D8A0E8B7C2431A91A8D200 /* ConfidenceScorer.swift */,
+				D9F2A6B54C3846B7A1F8D201 /* PipelineCoordinator.swift */,
 				33D8A0E8B7C2431A91A8D210 /* Smoother.swift */,
 				7DCCCE900915DD2221947421 /* DriftMetrics.swift */,
 			);
@@ -364,6 +370,7 @@
 				D7E1A31A4B1C4D5590AFA301 /* CaptureSessionTests.swift in Sources */,
 				33D8A0E8B7C2431A91A8D101 /* ConfidenceScorerTests.swift in Sources */,
 				D2E8C4A7B91F4C23A5D7E811 /* NormalizerTests.swift in Sources */,
+				D9F2A6B54C3846B7A1F8D102 /* PipelineCoordinatorTests.swift in Sources */,
 				B2CEFF72FB4601E9A8BB6542 /* LandmarkFixtureLoader.swift in Sources */,
 				A1B2C3D4E5F60718293A4B52 /* SettingsStoreTests.swift in Sources */,
 				33D8A0E8B7C2431A91A8D111 /* SmootherTests.swift in Sources */,
@@ -386,6 +393,7 @@
 				33D8A0E8B7C2431A91A8D201 /* ConfidenceScorer.swift in Sources */,
 				8E307AA3782131A029768404 /* LandmarkSet.swift in Sources */,
 				2B2E5D4A16F84F2384AE7A11 /* Normalizer.swift in Sources */,
+				D9F2A6B54C3846B7A1F8D202 /* PipelineCoordinator.swift in Sources */,
 				65DE554CA5062E3107E6C19A /* Frame.swift in Sources */,
 				E577710081A6FC1C69D9DE69 /* MonitoringState.swift in Sources */,
 				C7F9B3D4A1E24C5F8B9A0D11 /* MonitoringStateMachine.swift in Sources */,

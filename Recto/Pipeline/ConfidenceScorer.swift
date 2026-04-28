@@ -1,50 +1,30 @@
 import Foundation
 
-struct ConfidenceScorer: Sendable {
-    private var recentBands: [Confidence] = []
+struct ConfidenceResult: Sendable, Equatable {
+    let confidence: Confidence
+    let consecutiveCount: Int
+}
 
-    mutating func score(frameConfidence: Double) -> Confidence {
-        let band = band(for: frameConfidence)
-        recentBands.append(band)
+enum ConfidenceScorer {
+    static func score(
+        landmarkSet: LandmarkSet,
+        recentDriftPercentages: [Double],
+        previous: Confidence,
+        consecutiveCount: Int
+    ) -> ConfidenceResult {
+        let frameConfidence = landmarkSet.frameConfidence
+        let driftPenalty = recentDriftPercentages.max() ?? 0
 
-        if recentBands.count > 3 {
-            recentBands.removeFirst()
+        let nextConfidence: Confidence
+        if frameConfidence >= 0.70 && driftPenalty < 35 {
+            nextConfidence = .high
+        } else if frameConfidence >= 0.40 && driftPenalty < 25 {
+            nextConfidence = .medium
+        } else {
+            nextConfidence = .low
         }
 
-        return smoothedBand()
-    }
-
-    private func band(for value: Double) -> Confidence {
-        if value >= 0.70 {
-            return .high
-        }
-
-        if value >= 0.40 {
-            return .medium
-        }
-
-        return .low
-    }
-
-    private func smoothedBand() -> Confidence {
-        var counts: [Confidence: Int] = [.high: 0, .medium: 0, .low: 0]
-
-        for band in recentBands {
-            counts[band, default: 0] += 1
-        }
-
-        let highCount = counts[.high, default: 0]
-        let mediumCount = counts[.medium, default: 0]
-        let lowCount = counts[.low, default: 0]
-
-        if highCount >= mediumCount && highCount >= lowCount {
-            return .high
-        }
-
-        if mediumCount >= lowCount {
-            return .medium
-        }
-
-        return .low
+        let nextCount = nextConfidence == previous ? (consecutiveCount + 1) : 1
+        return ConfidenceResult(confidence: nextConfidence, consecutiveCount: nextCount)
     }
 }

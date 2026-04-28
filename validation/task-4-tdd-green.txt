@@ -1,12 +1,12 @@
 xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/ConfidenceScorerTests -only-testing:RectoTests/SmootherTests -only-testing:RectoTests/ThresholdEngineTests
 
-GREEN evidence (passing after implementation):
-Test Suite 'ConfidenceScorerTests' passed at 2026-04-28 12:27:40.555.
-    Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
-Test Suite 'SmootherTests' passed at 2026-04-28 12:27:40.563.
-    Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.008) seconds
-Test Suite 'ThresholdEngineTests' passed at 2026-04-28 12:27:40.569.
-    Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.006) seconds
-Test Suite 'Selected tests' passed at 2026-04-28 12:27:40.570.
-    Executed 10 tests, with 0 failures (0 unexpected) in 0.007 (0.021) seconds
+GREEN evidence (passing after implementation in this fix cycle):
+Test Suite 'ConfidenceScorerTests' passed at 2026-04-28 12:33:24.797.
+    Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'SmootherTests' passed at 2026-04-28 12:33:24.800.
+    Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'ThresholdEngineTests' passed at 2026-04-28 12:33:24.816.
+    Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.016) seconds
+Test Suite 'Selected tests' passed at 2026-04-28 12:33:24.816.
+    Executed 10 tests, with 0 failures (0 unexpected) in 0.007 (0.024) seconds
 ** TEST SUCCEEDED **

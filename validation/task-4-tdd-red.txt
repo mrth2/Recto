@@ -1,11 +1,11 @@
 xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/ConfidenceScorerTests -only-testing:RectoTests/SmootherTests -only-testing:RectoTests/ThresholdEngineTests
 
-RED evidence (expected failures before implementation):
-/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/ConfidenceScorerTests.swift:6:22: error: cannot find 'ConfidenceScorer' in scope
-/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/SmootherTests.swift:6:24: error: cannot find 'Smoother' in scope
-/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/State/ThresholdEngineTests.swift:6:22: error: cannot find 'ThresholdEngine' in scope
+RED evidence (expected failures before implementation in this fix cycle):
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/SmootherTests.swift:6:33: error: missing argument for parameter 'alpha' in call
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/SmootherTests.swift:16:30: error: value of type 'Smoother' has no member 'apply'
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/State/ThresholdEngineTests.swift:7:29: error: type 'ThresholdEngine' has no member 'tier'
 Testing failed:
-    Cannot find 'ConfidenceScorer' in scope
-    Cannot find 'Smoother' in scope
-    Cannot find 'ThresholdEngine' in scope
+    Cannot convert value of type 'LandmarkSet' to expected argument type 'ConfidenceScorer'
+    Value of type 'Smoother' has no member 'apply'
+    Type 'ThresholdEngine' has no member 'tier'
 ** TEST FAILED **

@@ -1,12 +1,19 @@
 import Foundation
 
-enum DriftSensitivity: String, Sendable, Codable, Equatable {
-    case relaxed
-    case standard
-    case strict
+enum DriftSensitivity: String, CaseIterable, Sendable, Codable {
+    case low
+    case `default`
+    case high
 }
 
-struct ThresholdEngine: Sendable {
+enum ThresholdEngine {
+    struct Input {
+        let smoothedDrift: Double
+        let confidence: Confidence
+        let previousTier: DriftTier
+        let timeInCandidateTier: TimeInterval
+    }
+
     private struct Thresholds: Sendable {
         let subtleEnter: Double
         let amberEnter: Double
@@ -14,71 +21,62 @@ struct ThresholdEngine: Sendable {
         let hysteresisDelta: Double
     }
 
-    private let thresholds: Thresholds
-    private(set) var currentTier: DriftTier = .neutral
-
-    init(sensitivity: DriftSensitivity = .standard) {
-        thresholds = Self.thresholds(for: sensitivity)
-    }
-
-    mutating func updateTier(driftPercent: Double, confidence: Confidence) -> DriftTier {
-        guard confidence != .low else {
-            return currentTier
+    static func tier(_ input: Input, sensitivity: DriftSensitivity) -> DriftTier {
+        guard input.confidence != .low else {
+            return input.previousTier
         }
 
-        switch currentTier {
+        let thresholds = self.thresholds(for: sensitivity)
+        let drift = input.smoothedDrift
+
+        switch input.previousTier {
         case .neutral:
-            if driftPercent >= thresholds.strongEnter {
-                currentTier = .strong
-            } else if driftPercent >= thresholds.amberEnter {
-                currentTier = .amber
-            } else if driftPercent >= thresholds.subtleEnter {
-                currentTier = .subtle
-            }
-        case .subtle:
-            if driftPercent >= thresholds.strongEnter {
-                currentTier = .strong
-            } else if driftPercent >= thresholds.amberEnter {
-                currentTier = .amber
-            } else if driftPercent < (thresholds.subtleEnter - thresholds.hysteresisDelta) {
-                currentTier = .neutral
-            }
-        case .amber:
-            if driftPercent >= thresholds.strongEnter {
-                currentTier = .strong
-            } else if driftPercent < (thresholds.amberEnter - thresholds.hysteresisDelta) {
-                currentTier = subtleOrNeutral(for: driftPercent)
-            }
-        case .strong:
-            if driftPercent < thresholds.strongEnter {
-                if driftPercent >= thresholds.amberEnter {
-                    currentTier = .amber
-                } else {
-                    currentTier = subtleOrNeutral(for: driftPercent)
-                }
-            }
-        }
+            if drift >= thresholds.strongEnter { return .strong }
+            if drift >= thresholds.amberEnter { return .amber }
+            if drift >= thresholds.subtleEnter { return .subtle }
+            return .neutral
 
-        return currentTier
+        case .subtle:
+            if drift >= thresholds.strongEnter { return .strong }
+            if drift >= thresholds.amberEnter { return .amber }
+            if drift < (thresholds.subtleEnter - thresholds.hysteresisDelta) { return .neutral }
+            return .subtle
+
+        case .amber:
+            if drift >= thresholds.strongEnter { return .strong }
+            if drift < (thresholds.amberEnter - thresholds.hysteresisDelta) {
+                return lowerTier(from: drift, thresholds: thresholds)
+            }
+            return .amber
+
+        case .strong:
+            if drift < (thresholds.strongEnter - thresholds.hysteresisDelta) {
+                if drift >= thresholds.amberEnter {
+                    return .amber
+                }
+                return lowerTier(from: drift, thresholds: thresholds)
+            }
+            return .strong
+        }
     }
 
     private static func thresholds(for sensitivity: DriftSensitivity) -> Thresholds {
         switch sensitivity {
-        case .relaxed:
-            return Thresholds(subtleEnter: 12, amberEnter: 22, strongEnter: 32, hysteresisDelta: 2)
-        case .standard:
-            return Thresholds(subtleEnter: 8, amberEnter: 16, strongEnter: 26, hysteresisDelta: 2)
-        case .strict:
-            return Thresholds(subtleEnter: 6, amberEnter: 12, strongEnter: 22, hysteresisDelta: 2)
+        case .low:
+            return Thresholds(subtleEnter: 10, amberEnter: 20, strongEnter: 34, hysteresisDelta: 2)
+        case .default:
+            return Thresholds(subtleEnter: 6, amberEnter: 16, strongEnter: 30, hysteresisDelta: 2)
+        case .high:
+            return Thresholds(subtleEnter: 4, amberEnter: 8, strongEnter: 20, hysteresisDelta: 2)
         }
     }
 
-    private func subtleOrNeutral(for driftPercent: Double) -> DriftTier {
-        if driftPercent >= thresholds.subtleEnter {
+    private static func lowerTier(from drift: Double, thresholds: Thresholds) -> DriftTier {
+        if drift >= thresholds.subtleEnter {
             return .subtle
         }
 
-        if driftPercent < (thresholds.subtleEnter - thresholds.hysteresisDelta) {
+        if drift < (thresholds.subtleEnter - thresholds.hysteresisDelta) {
             return .neutral
         }
 

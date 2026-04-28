@@ -2,35 +2,49 @@ import XCTest
 @testable import Recto
 
 final class ConfidenceScorerTests: XCTestCase {
-    func testBandingMapsConfidenceIntoHighMediumLow() {
-        var highScorer = ConfidenceScorer()
-        var mediumScorer = ConfidenceScorer()
-        var lowScorer = ConfidenceScorer()
+    func testScoreIncrementsConsecutiveCountWhenConfidenceIsStable() {
+        let landmarkSet = makeLandmarkSet(frameConfidence: 0.85)
 
-        XCTAssertEqual(highScorer.score(frameConfidence: 0.80), .high)
-        XCTAssertEqual(mediumScorer.score(frameConfidence: 0.60), .medium)
-        XCTAssertEqual(lowScorer.score(frameConfidence: 0.20), .low)
+        let result = ConfidenceScorer.score(
+            landmarkSet: landmarkSet,
+            recentDriftPercentages: [2, 3, 4],
+            previous: .high,
+            consecutiveCount: 2
+        )
+
+        XCTAssertEqual(result.confidence, .high)
+        XCTAssertEqual(result.consecutiveCount, 3)
     }
 
-    func testThreeFrameSmoothingKeepsSingleFrameDropFromFlippingBand() {
-        var scorer = ConfidenceScorer()
+    func testScoreResetsConsecutiveCountWhenConfidenceChanges() {
+        let landmarkSet = makeLandmarkSet(frameConfidence: 0.55)
 
-        _ = scorer.score(frameConfidence: 0.90)
-        _ = scorer.score(frameConfidence: 0.90)
-        _ = scorer.score(frameConfidence: 0.90)
+        let result = ConfidenceScorer.score(
+            landmarkSet: landmarkSet,
+            recentDriftPercentages: [2, 3, 4],
+            previous: .high,
+            consecutiveCount: 4
+        )
 
-        let smoothed = scorer.score(frameConfidence: 0.20)
-
-        XCTAssertEqual(smoothed, .high)
+        XCTAssertEqual(result.confidence, .medium)
+        XCTAssertEqual(result.consecutiveCount, 1)
     }
 
-    func testThreeFrameSmoothingUsesRecentMajorityBand() {
-        var scorer = ConfidenceScorer()
+    func testScoreDropsToLowForLargeRecentDrift() {
+        let landmarkSet = makeLandmarkSet(frameConfidence: 0.95)
 
-        _ = scorer.score(frameConfidence: 0.20)
-        _ = scorer.score(frameConfidence: 0.80)
-        let smoothed = scorer.score(frameConfidence: 0.80)
+        let result = ConfidenceScorer.score(
+            landmarkSet: landmarkSet,
+            recentDriftPercentages: [40, 42, 38],
+            previous: .high,
+            consecutiveCount: 2
+        )
 
-        XCTAssertEqual(smoothed, .high)
+        XCTAssertEqual(result.confidence, .low)
+        XCTAssertEqual(result.consecutiveCount, 1)
+    }
+
+    private func makeLandmarkSet(frameConfidence: Double) -> LandmarkSet {
+        LandmarkSet(timestamp: 0, points: [:], frameConfidence: frameConfidence)
     }
 }

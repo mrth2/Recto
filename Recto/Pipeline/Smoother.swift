@@ -4,14 +4,14 @@ struct Smoother: Sendable {
     private let alpha: Double
     private var currentValue: Double
 
-    init(alpha: Double, initialValue: Double = 0.0) {
+    init(alpha: Double = 0.35, initialValue: Double = 0.0) {
         precondition(alpha > 0.0 && alpha <= 1.0, "alpha must be in (0, 1]")
         self.alpha = alpha
         currentValue = initialValue
     }
 
-    mutating func update(with newValue: Double) -> Double {
-        currentValue = (alpha * newValue) + ((1.0 - alpha) * currentValue)
+    mutating func apply(driftPercent: Double) -> Double {
+        currentValue = (alpha * driftPercent) + ((1.0 - alpha) * currentValue)
         return currentValue
     }
 

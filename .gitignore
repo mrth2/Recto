@@ -2,4 +2,4 @@
 .claude/
 .copilot/
 .DS_Store
-
+.worktrees/

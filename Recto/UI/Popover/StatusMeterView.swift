@@ -16,9 +16,14 @@ struct StatusMeterView: View {
                 Rectangle()
                     .fill(Theme.accent)
                     .frame(width: 1, height: 18)
-                    .offset(x: geometry.size.width * CGFloat((snapshot.metrics?.driftPercent ?? 0.0) / 50.0))
+                    .offset(x: geometry.size.width * CGFloat(clampedDriftPercent / 50.0))
             }
         }
         .frame(height: 18)
+    }
+
+    private var clampedDriftPercent: Double {
+        let driftPercent = snapshot.metrics?.driftPercent ?? 0.0
+        return min(max(driftPercent, 0.0), 50.0)
     }
 }

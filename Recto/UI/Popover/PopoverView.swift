@@ -28,13 +28,20 @@ struct PopoverView: View {
 
             if case .permissionFailed = snapshot.state, let onFixCamera {
                 Button("Camera access required -> Fix", action: onFixCamera)
-            } else if case .paused = snapshot.state, let pauseRemaining = snapshot.pauseRemaining {
-                Text("Auto-resume in \(Int(pauseRemaining) / 60):\(String(format: "%02d", Int(pauseRemaining) % 60))")
+            } else if case .paused = snapshot.state, snapshot.pauseRemaining != nil {
+                Text("Auto-resume in \(formattedPauseCountdown)")
             }
         }
         .padding(16)
         .frame(width: 320)
         .background(Theme.background)
         .foregroundStyle(Theme.foreground)
+    }
+
+    private var formattedPauseCountdown: String {
+        let sanitizedSeconds = Int(ceil(min(max(snapshot.pauseRemaining ?? 0.0, 0.0), 3_599.0)))
+        let minutes = sanitizedSeconds / 60
+        let seconds = sanitizedSeconds % 60
+        return String(format: "%d:%02d", minutes, seconds)
     }
 }

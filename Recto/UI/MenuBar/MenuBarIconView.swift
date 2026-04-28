@@ -24,7 +24,7 @@ struct MenuBarIconView: View {
         case .warning:
             return Theme.warning
         case .critical:
-            return Theme.accent
+            return Theme.critical
         case .lowConfidence:
             return Theme.foreground
         }

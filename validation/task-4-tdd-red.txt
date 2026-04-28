@@ -1,0 +1,11 @@
+xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/ConfidenceScorerTests -only-testing:RectoTests/SmootherTests -only-testing:RectoTests/ThresholdEngineTests
+
+RED evidence (expected failures before implementation):
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/ConfidenceScorerTests.swift:6:22: error: cannot find 'ConfidenceScorer' in scope
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/SmootherTests.swift:6:24: error: cannot find 'Smoother' in scope
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/State/ThresholdEngineTests.swift:6:22: error: cannot find 'ThresholdEngine' in scope
+Testing failed:
+    Cannot find 'ConfidenceScorer' in scope
+    Cannot find 'Smoother' in scope
+    Cannot find 'ThresholdEngine' in scope
+** TEST FAILED **

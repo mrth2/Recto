@@ -12,7 +12,7 @@ actor MonitoringStateMachine {
     }
 
     func stream() -> AsyncStream<MonitoringSnapshot> {
-        AsyncStream { continuation in
+        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let id = UUID()
             self.continuations[id] = continuation
             continuation.onTermination = { [id] _ in

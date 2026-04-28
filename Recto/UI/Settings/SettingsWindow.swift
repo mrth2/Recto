@@ -10,7 +10,10 @@ struct SettingsWindow: View {
         Form {
             Toggle("Launch RECTO at login", isOn: $viewModel.launchAtLogin)
 
-            Toggle("Automatically check for updates", isOn: $viewModel.automaticUpdateChecks)
+            Section("Updates") {
+                Toggle("Automatically check for updates", isOn: $viewModel.automaticUpdateChecks)
+                Button("Check for updates", action: onCheckForUpdates)
+            }
 
             Picker("Auto-resume after", selection: $viewModel.autoResumeMinutes) {
                 Text("15 min").tag(15)
@@ -27,7 +30,6 @@ struct SettingsWindow: View {
 
             Button("RECALIBRATE...", action: onRecalibrate)
             Button("Open Privacy & Security settings", action: onOpenPrivacySettings)
-            Button("Check for updates", action: onCheckForUpdates)
         }
         .padding(24)
         .frame(width: 520, height: 440)

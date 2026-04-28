@@ -1,0 +1,11 @@
+Command line invocation:
+    xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' && ./scripts/audit-release.sh
+
+Key output:
+** TEST SUCCEEDED **
+Executed 50 tests, with 0 failures (0 unexpected)
+RECTO measures posture drift using on-device Vision. Camera frames are processed in memory and discarded immediately.
+https://recto.hoatrinh.dev/appcast.xml
+REPLACE_WITH_GENERATE_KEYS_OUTPUT
+
+Exit status: 0

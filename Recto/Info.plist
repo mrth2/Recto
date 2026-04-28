@@ -22,5 +22,9 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>RECTO measures posture drift using on-device Vision. Camera frames are processed in memory and discarded immediately.</string>
+	<key>SUFeedURL</key>
+	<string>https://recto.hoatrinh.dev/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>REPLACE_WITH_GENERATE_KEYS_OUTPUT</string>
 </dict>
 </plist>

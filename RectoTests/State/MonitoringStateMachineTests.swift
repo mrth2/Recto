@@ -85,4 +85,29 @@ final class MonitoringStateMachineTests: XCTestCase {
         XCTAssertEqual(updateA?.state, .monitoring)
         XCTAssertEqual(updateB?.state, .monitoring)
     }
+
+    func testFailPermissionTransitionsStateAndClearsMetrics() async {
+        let machine = MonitoringStateMachine(now: { Date(timeIntervalSince1970: 1_713_912_000) })
+
+        await machine.startMonitoring()
+        await machine.update(metrics: DriftMetrics(timestamp: 1_713_912_010, driftPercent: 7.5, headAngleDegrees: 3.2, confidence: .high, tier: .amber))
+        await machine.failPermission()
+        let snapshot = await machine.currentSnapshot()
+
+        XCTAssertEqual(snapshot.state, .permissionFailed)
+        XCTAssertNil(snapshot.metrics)
+    }
+
+    func testFailPermissionPublishesPermissionFailedSnapshotToStream() async {
+        let machine = MonitoringStateMachine(now: { Date(timeIntervalSince1970: 1_713_912_000) })
+
+        let stream = await machine.stream()
+        var iterator = stream.makeAsyncIterator()
+
+        _ = await iterator.next()
+        await machine.failPermission()
+        let update = await iterator.next()
+
+        XCTAssertEqual(update?.state, .permissionFailed)
+    }
 }

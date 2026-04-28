@@ -5,7 +5,7 @@ actor MonitoringStateMachine {
     private var state: MonitoringState = .inactive
     private var metrics: DriftMetrics?
     private var baseline: BaselineSummary?
-    private var continuation: AsyncStream<MonitoringSnapshot>.Continuation?
+    private var continuations: [UUID: AsyncStream<MonitoringSnapshot>.Continuation] = [:]
 
     init(now: @escaping () -> Date = Date.init) {
         self.now = now
@@ -13,7 +13,11 @@ actor MonitoringStateMachine {
 
     func stream() -> AsyncStream<MonitoringSnapshot> {
         AsyncStream { continuation in
-            self.continuation = continuation
+            let id = UUID()
+            self.continuations[id] = continuation
+            continuation.onTermination = { [id] _ in
+                Task { await self.removeContinuation(id: id) }
+            }
             continuation.yield(snapshot())
         }
     }
@@ -40,7 +44,8 @@ actor MonitoringStateMachine {
     }
 
     func pause(forMinutes minutes: Int) {
-        let resumeDate = minutes == 0 ? nil : now().addingTimeInterval(Double(minutes) * 60.0)
+        let clampedMinutes = max(0, minutes)
+        let resumeDate = clampedMinutes == 0 ? nil : now().addingTimeInterval(Double(clampedMinutes) * 60.0)
         state = .paused(autoResumeAt: resumeDate)
         publish()
     }
@@ -54,7 +59,7 @@ actor MonitoringStateMachine {
     private func snapshot() -> MonitoringSnapshot {
         let pauseRemaining: TimeInterval?
         if case let .paused(autoResumeAt) = state, let autoResumeAt {
-            pauseRemaining = autoResumeAt.timeIntervalSince(now())
+            pauseRemaining = max(0, autoResumeAt.timeIntervalSince(now()))
         } else {
             pauseRemaining = nil
         }
@@ -63,6 +68,13 @@ actor MonitoringStateMachine {
     }
 
     private func publish() {
-        continuation?.yield(snapshot())
+        let current = snapshot()
+        for continuation in continuations.values {
+            continuation.yield(current)
+        }
+    }
+
+    private func removeContinuation(id: UUID) {
+        continuations[id] = nil
     }
 }

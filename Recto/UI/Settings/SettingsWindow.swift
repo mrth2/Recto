@@ -10,6 +10,8 @@ struct SettingsWindow: View {
         Form {
             Toggle("Launch RECTO at login", isOn: $viewModel.launchAtLogin)
 
+            Toggle("Automatically check for updates", isOn: $viewModel.automaticUpdateChecks)
+
             Picker("Auto-resume after", selection: $viewModel.autoResumeMinutes) {
                 Text("15 min").tag(15)
                 Text("30 min").tag(30)
@@ -29,5 +31,8 @@ struct SettingsWindow: View {
         }
         .padding(24)
         .frame(width: 520, height: 440)
+        .onDisappear {
+            viewModel.save()
+        }
     }
 }

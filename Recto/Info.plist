@@ -18,5 +18,9 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>RECTO measures posture drift using on-device Vision. Camera frames are processed in memory and discarded immediately.</string>
 </dict>
 </plist>

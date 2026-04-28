@@ -19,10 +19,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         lifecycle.onForeground = { [weak self] in
             Task {
-                guard CameraPermission.status() != .denied else {
+                let permissionStatus = CameraPermission.status()
+
+                guard permissionStatus != .denied else {
                     await self?.stateMachine.failPermission()
                     return
                 }
+
+                await self?.stateMachine.recoverPermissionFailureIfNeeded()
             }
         }
         lifecycle.start()
@@ -30,6 +34,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func togglePopover() {
         Task { @MainActor in
+            if popover.isShown {
+                popover.performClose(nil)
+                return
+            }
+
             let snapshot = await stateMachine.currentSnapshot()
 
             popover.contentViewController = NSHostingController(

@@ -56,6 +56,15 @@ actor MonitoringStateMachine {
         publish()
     }
 
+    func recoverPermissionFailureIfNeeded() {
+        guard state == .permissionFailed else {
+            return
+        }
+
+        state = .inactive
+        publish()
+    }
+
     private func snapshot() -> MonitoringSnapshot {
         let pauseRemaining: TimeInterval?
         if case let .paused(autoResumeAt) = state, let autoResumeAt {

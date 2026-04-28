@@ -1,7 +1,51 @@
 import AppKit
+import SwiftUI
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let lifecycle = Lifecycle()
+    private let stateMachine = MonitoringStateMachine()
+    private var statusItem: NSStatusItem?
+    private let popover = NSPopover()
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem?.button?.target = self
+        statusItem?.button?.action = #selector(togglePopover)
+        statusItem?.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        statusItem?.button?.image = NSImage(systemSymbolName: "line.3.horizontal", accessibilityDescription: "RECTO")
+
+        lifecycle.onForeground = { [weak self] in
+            Task {
+                guard CameraPermission.status() != .denied else {
+                    await self?.stateMachine.failPermission()
+                    return
+                }
+            }
+        }
+        lifecycle.start()
+    }
+
+    @objc private func togglePopover() {
+        Task { @MainActor in
+            let snapshot = await stateMachine.currentSnapshot()
+
+            popover.contentViewController = NSHostingController(
+                rootView: PopoverView(
+                    snapshot: snapshot,
+                    versionString: "0.1.0",
+                    onSetBaseline: {},
+                    onPauseToggle: {},
+                    onSettings: {},
+                    onFixCamera: { NSWorkspace.shared.open(CameraPermission.systemSettingsURL) }
+                )
+            )
+
+            if let button = statusItem?.button {
+                popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+            }
+        }
     }
 }

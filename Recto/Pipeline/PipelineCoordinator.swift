@@ -11,6 +11,7 @@ actor PipelineCoordinator {
     private let sensitivity: DriftSensitivity
 
     private var smoother = Smoother()
+    private var lastSmoothedDrift: Double = 0.0
     private var recentSmoothedDrift: [Double] = []
     private var previousConfidence: Confidence = .medium
     private var confidenceConsecutiveCount = 0
@@ -68,24 +69,31 @@ actor PipelineCoordinator {
         let normalized = Normalizer.normalize(landmarks)
         let rawDrift = DriftCalculator.drift(current: normalized, baseline: baseline)
 
-        let driftValue = rawDrift.driftPercent ?? 0.0
+        let isValidFrame = rawDrift.isValid
         let headAngle = rawDrift.headAngleDegrees ?? 0.0
-        let smoothedDrift = smoother.apply(driftPercent: driftValue)
+        let smoothedDrift: Double
+        let confidenceResult: ConfidenceResult
 
-        recentSmoothedDrift.append(smoothedDrift)
-        if recentSmoothedDrift.count > 10 {
-            recentSmoothedDrift.removeFirst(recentSmoothedDrift.count - 10)
-        }
+        if isValidFrame {
+            let driftValue = rawDrift.driftPercent ?? 0.0
+            smoothedDrift = smoother.apply(driftPercent: driftValue)
+            lastSmoothedDrift = smoothedDrift
 
-        var confidenceResult = ConfidenceScorer.score(
-            landmarkSet: landmarks,
-            recentDriftPercentages: recentSmoothedDrift,
-            previous: previousConfidence,
-            consecutiveCount: confidenceConsecutiveCount
-        )
+            recentSmoothedDrift.append(smoothedDrift)
+            if recentSmoothedDrift.count > 10 {
+                recentSmoothedDrift.removeFirst(recentSmoothedDrift.count - 10)
+            }
 
-        if !rawDrift.isValid {
-            confidenceResult = ConfidenceResult(confidence: .low, consecutiveCount: confidenceResult.consecutiveCount)
+            confidenceResult = ConfidenceScorer.score(
+                landmarkSet: landmarks,
+                recentDriftPercentages: recentSmoothedDrift,
+                previous: previousConfidence,
+                consecutiveCount: confidenceConsecutiveCount
+            )
+        } else {
+            smoothedDrift = lastSmoothedDrift
+            let nextConsecutiveCount = previousConfidence == .low ? (confidenceConsecutiveCount + 1) : 1
+            confidenceResult = ConfidenceResult(confidence: .low, consecutiveCount: nextConsecutiveCount)
         }
 
         previousConfidence = confidenceResult.confidence

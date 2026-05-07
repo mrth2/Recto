@@ -21,7 +21,7 @@ struct ContentView: View {
                 VStack(spacing: 8) {
                     Text(viewModel.driftText)
                         .font(.system(size: 48, weight: .bold, design: .monospaced))
-                        .foregroundColor(.white)
+                        .foregroundColor(viewModel.hasBaseline ? .white : .gray)
 
                     Text(viewModel.confidenceText)
                         .font(.system(size: 14, weight: .medium, design: .monospaced))

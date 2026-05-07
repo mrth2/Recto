@@ -13,7 +13,7 @@ struct LandmarkSample: Identifiable, Sendable {
     let point: CGPoint
     let confidence: Float
 
-    var id: String { joint.rawValue }
+    var id: String { joint.rawValue.rawValue }
 }
 
 struct NormalizedLandmark: Sendable {

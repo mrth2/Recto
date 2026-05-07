@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.recto.RectoProbe</string>
 	<key>NSCameraUsageDescription</key>
 	<string>RECTO technical probe uses the front camera to estimate posture drift with on-device Vision. Frames are processed in memory only.</string>
 </dict>

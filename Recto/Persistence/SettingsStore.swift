@@ -5,7 +5,6 @@ final class SettingsStore {
         static let launchAtLogin = "launchAtLogin"
         static let autoResumeMinutes = "autoResumeMinutes"
         static let driftSensitivity = "driftSensitivity"
-        static let automaticUpdateChecks = "automaticUpdateChecks"
     }
 
     private let userDefaults: UserDefaults
@@ -15,8 +14,7 @@ final class SettingsStore {
         userDefaults.register(defaults: [
             Keys.launchAtLogin: false,
             Keys.autoResumeMinutes: 30,
-            Keys.driftSensitivity: DriftSensitivity.default.rawValue,
-            Keys.automaticUpdateChecks: true
+            Keys.driftSensitivity: DriftSensitivity.default.rawValue
         ])
     }
 
@@ -38,10 +36,5 @@ final class SettingsStore {
             return DriftSensitivity(rawValue: raw) ?? .default
         }
         set { userDefaults.set(newValue.rawValue, forKey: Keys.driftSensitivity) }
-    }
-
-    var automaticUpdateChecks: Bool {
-        get { userDefaults.bool(forKey: Keys.automaticUpdateChecks) }
-        set { userDefaults.set(newValue, forKey: Keys.automaticUpdateChecks) }
     }
 }

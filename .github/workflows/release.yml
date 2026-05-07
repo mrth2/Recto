@@ -2,19 +2,73 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.0.1)"
+        required: true
+      build_number:
+        description: "Bundle build number (e.g. 101)"
+        required: true
 
 jobs:
   build:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
+
       - name: Resolve packages
-        run: xcodebuild -resolvePackageDependencies -project Recto.xcodeproj
+        run: xcodebuild -resolvePackageDependencies -project Recto.xcodeproj -clonedSourcePackagesDirPath build/SourcePackages
+
+      - name: Configure Sparkle public key
+        run: bash scripts/setup-sparkle.sh
+        env:
+          SPARKLE_KEY_ACCOUNT: recto
+
       - name: Test
-        run: xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS'
-      - name: Archive
-        run: xcodebuild archive -project Recto.xcodeproj -scheme Recto -archivePath build/Recto.xcarchive
+        run: xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' MARKETING_VERSION='${{ github.event.inputs.version }}' CURRENT_PROJECT_VERSION='${{ github.event.inputs.build_number }}'
+
+      - name: Build
+        run: bash scripts/build.sh
+        env:
+          RECTO_SIGN_IDENTITY: "-"
+
       - name: Privacy audit
         run: ./scripts/audit-release.sh
+
+      - name: Package
+        run: bash scripts/package.sh "${{ github.event.inputs.version }}"
+
+      - name: Publish appcast
+        run: bash scripts/publish-appcast.sh "${{ github.event.inputs.version }}"
+        env:
+          SPARKLE_KEY_ACCOUNT: recto
+
+      - name: Upload appcast artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparkle-appcast
+          path: build/appcast/
+
+      - name: Create GitHub Release
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: "v${{ github.event.inputs.version }}"
+          release_name: "Recto v${{ github.event.inputs.version }}"
+          draft: false
+          prerelease: false
+
+      - name: Upload zip asset
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: build/Release/Recto-${{ github.event.inputs.version }}.zip
+          asset_name: Recto-${{ github.event.inputs.version }}.zip
+          asset_content_type: application/zip

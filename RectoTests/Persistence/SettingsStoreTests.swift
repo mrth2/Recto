@@ -17,6 +17,5 @@ final class SettingsStoreTests: XCTestCase {
         XCTAssertEqual(store.autoResumeMinutes, 30)
         XCTAssertEqual(store.driftSensitivity, .default)
         XCTAssertFalse(store.launchAtLogin)
-        XCTAssertTrue(store.automaticUpdateChecks)
     }
 }

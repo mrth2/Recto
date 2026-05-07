@@ -15,15 +15,15 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>RECTO measures posture drift using on-device Vision. Camera frames are processed in memory and discarded immediately.</string>
 	<key>SUFeedURL</key>
-	<string>https://recto.hoatrinh.dev/appcast.xml</string>
+	<string>https://mrth2.github.io/Recto/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>REPLACE_WITH_GENERATE_KEYS_OUTPUT</string>
 </dict>

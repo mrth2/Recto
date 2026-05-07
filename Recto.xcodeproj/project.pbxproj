@@ -30,6 +30,7 @@
 		4E9D2A8C7B6F5E4D3C2B1A29 /* StatusMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9D2A8C7B6F5E4D3C2B1A28 /* StatusMeterView.swift */; };
 		4E9D2A8C7B6F5E4D3C2B1A39 /* QuickActionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9D2A8C7B6F5E4D3C2B1A38 /* QuickActionsView.swift */; };
 		2FF34CAB2F6C997C22C7648A /* SnapshotTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 7B795077C17074EE806D1EDB /* SnapshotTesting */; };
+		8A1F5D4C3B2E190807060504 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 8A1F5D4C3B2E190807060503 /* Sparkle */; };
 		2B2E5D4A16F84F2384AE7A11 /* Normalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2E5D4A16F84F2384AE7A10 /* Normalizer.swift */; };
 		31A7D1B2E4F64A129C0D5E11 /* DriftCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A7D1B2E4F64A129C0D5E10 /* DriftCalculatorTests.swift */; };
 		33D8A0E8B7C2431A91A8D201 /* ConfidenceScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D8A0E8B7C2431A91A8D200 /* ConfidenceScorer.swift */; };
@@ -141,6 +142,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1A2B3C4D5E6F708192A3B4C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A1F5D4C3B2E190807060504 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3C6D9C4841457FD42EA92493 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -425,6 +434,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6FA85606A850A435008507C3 /* Build configuration list for PBXNativeTarget "Recto" */;
 			buildPhases = (
+				1A2B3C4D5E6F708192A3B4C5 /* Frameworks */,
 				3EB85C5FD9D3BE084D223EF6 /* Sources */,
 			);
 			buildRules = (
@@ -433,6 +443,7 @@
 			);
 			name = Recto;
 			packageProductDependencies = (
+				8A1F5D4C3B2E190807060503 /* Sparkle */,
 			);
 			productName = Recto;
 			productReference = 4CE28505252B3B9A09DBBDA7 /* Recto.app */;
@@ -482,6 +493,7 @@
 			mainGroup = 48783E51503B3F1CB5D41FDE;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				8A1F5D4C3B2E190807060502 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				2BDE32BDFB3F139EF068BD8F /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -808,6 +820,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		8A1F5D4C3B2E190807060502 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.7.0;
+			};
+		};
 		2BDE32BDFB3F139EF068BD8F /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing";
@@ -819,6 +839,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		8A1F5D4C3B2E190807060503 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8A1F5D4C3B2E190807060502 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
 		7B795077C17074EE806D1EDB /* SnapshotTesting */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2BDE32BDFB3F139EF068BD8F /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;

@@ -1,0 +1,38 @@
+name: Publish Sparkle Appcast
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Download appcast artifact
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          run_id: ${{ github.event.workflow_run.id }}
+          name: sparkle-appcast
+          path: artifact
+
+      - name: Publish appcast to GitHub Pages
+        run: mkdir -p Recto && cp -R artifact/. Recto/
+
+      - name: Commit published appcast
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add Recto
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(appcast): publish latest Sparkle feed"
+          git push

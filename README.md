@@ -24,9 +24,69 @@ RECTO uses Apple Vision (on-device pose estimation) to track your head and body 
 
 ## Building
 
-1. Open `Recto.xcodeproj` in Xcode
-2. Select the `Recto` scheme
-3. Build and run (Cmd+R)
+### Run locally now
+
+```bash
+bash scripts/build.sh
+open build/Release/Recto.app
+```
+
+You can also open `Recto.xcodeproj` in Xcode and press `Cmd+R`.
+
+### Install the latest released app
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mrth2/Recto/main/scripts/install.sh | bash
+```
+
+This downloads the latest GitHub Release, installs `Recto.app` into `/Applications`, and opens it.
+
+### Local packaging
+
+```bash
+bash scripts/build.sh
+bash scripts/package.sh 0.1.0
+```
+
+This produces:
+
+- `build/Release/Recto.app`
+- `build/Release/Recto-0.1.0.zip`
+
+## Release Flow
+
+Recto uses GitHub Releases for distribution and Sparkle for in-app updates.
+
+### One-time setup
+
+1. Enable GitHub Pages for the repository
+2. Create a `gh-pages` branch
+3. Configure Pages to publish from the `gh-pages` branch root
+
+The release automation publishes `appcast.xml` and update archives to `https://mrth2.github.io/Recto/appcast.xml`.
+
+### Create a release
+
+Run the **Release** GitHub Actions workflow with:
+
+- `version` — app version like `0.1.0`
+- `build_number` — bundle build number like `1`
+
+The workflow will:
+
+- run tests
+- build and ad-hoc sign the app
+- package `Recto.app` as a zip
+- configure Sparkle public key metadata
+- generate `appcast.xml`
+- create a GitHub Release and upload the zip
+- trigger appcast publishing to `gh-pages`
+
+## Updating
+
+- First-time installs can use the installer script above
+- Installed copies can use **Settings → Check for updates**
+- Automatic update checks are managed by Sparkle inside the app
 
 ## Project Structure
 

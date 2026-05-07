@@ -44,10 +44,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             popover.contentViewController = NSHostingController(
                 rootView: PopoverView(
                     snapshot: snapshot,
-                    versionString: "0.1.0",
+                    versionString: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0",
                     onSetBaseline: {},
                     onPauseToggle: {},
-                    onSettings: {},
+                    onSettings: { NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil) },
                     onFixCamera: { NSWorkspace.shared.open(CameraPermission.systemSettingsURL) }
                 )
             )

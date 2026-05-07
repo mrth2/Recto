@@ -1,0 +1,10 @@
+xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/NormalizerTests -only-testing:RectoTests/DriftCalculatorTests
+
+GREEN evidence (passing after implementation):
+Test Suite 'DriftCalculatorTests' passed at 2026-04-28 12:20:22.386.
+    Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'NormalizerTests' passed at 2026-04-28 12:20:22.396.
+    Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'Selected tests' passed at 2026-04-28 12:20:22.399.
+    Executed 9 tests, with 0 failures (0 unexpected) in 0.007 (0.021) seconds
+** TEST SUCCEEDED **

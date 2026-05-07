@@ -1,0 +1,39 @@
+{
+  "stillness": {
+    "frames": [
+      {
+        "timestamp": 0.0,
+        "frameConfidence": 0.98,
+        "points": {
+          "nose": { "x": 0.50, "y": 0.22, "confidence": 0.99 },
+          "leftEar": { "x": 0.43, "y": 0.21, "confidence": 0.94 },
+          "rightEar": { "x": 0.57, "y": 0.21, "confidence": 0.94 },
+          "leftShoulder": { "x": 0.38, "y": 0.44, "confidence": 0.97 },
+          "rightShoulder": { "x": 0.62, "y": 0.44, "confidence": 0.97 }
+        }
+      },
+      {
+        "timestamp": 0.1,
+        "frameConfidence": 0.98,
+        "points": {
+          "nose": { "x": 0.50, "y": 0.22, "confidence": 0.99 },
+          "leftEar": { "x": 0.43, "y": 0.21, "confidence": 0.94 },
+          "rightEar": { "x": 0.57, "y": 0.21, "confidence": 0.94 },
+          "leftShoulder": { "x": 0.38, "y": 0.44, "confidence": 0.97 },
+          "rightShoulder": { "x": 0.62, "y": 0.44, "confidence": 0.97 }
+        }
+      },
+      {
+        "timestamp": 0.2,
+        "frameConfidence": 0.98,
+        "points": {
+          "nose": { "x": 0.50, "y": 0.22, "confidence": 0.99 },
+          "leftEar": { "x": 0.43, "y": 0.21, "confidence": 0.94 },
+          "rightEar": { "x": 0.57, "y": 0.21, "confidence": 0.94 },
+          "leftShoulder": { "x": 0.38, "y": 0.44, "confidence": 0.97 },
+          "rightShoulder": { "x": 0.62, "y": 0.44, "confidence": 0.97 }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -project Recto.xcodeproj
+      - name: Test
+        run: xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS'
+      - name: Archive
+        run: xcodebuild archive -project Recto.xcodeproj -scheme Recto -archivePath build/Recto.xcarchive
+      - name: Privacy audit
+        run: ./scripts/audit-release.sh

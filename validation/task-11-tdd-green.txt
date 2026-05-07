@@ -1,0 +1,104 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test -project Recto.xcodeproj -scheme Recto -destination platform=macOS "-only-testing:RectoTests/PermissionFlowTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  xctest-dynamic-overlay: https://github.com/pointfreeco/xctest-dynamic-overlay @ 1.9.0
+  swift-snapshot-testing: https://github.com/pointfreeco/swift-snapshot-testing @ 1.19.2
+  swift-custom-dump: https://github.com/pointfreeco/swift-custom-dump @ 1.5.0
+  swift-syntax: https://github.com/swiftlang/swift-syntax @ 603.0.1
+
+2026-04-28 14:27:29.569 xcodebuild[16841:4183706] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (4 targets)
+    Target 'RectoTests' in project 'Recto'
+        ➜ Explicit dependency on target 'Recto' in project 'Recto'
+        ➜ Explicit dependency on target 'SnapshotTesting' in project 'swift-snapshot-testing'
+    Target 'SnapshotTesting' in project 'swift-snapshot-testing'
+        ➜ Explicit dependency on target 'SnapshotTesting' in project 'swift-snapshot-testing'
+    Target 'SnapshotTesting' in project 'swift-snapshot-testing' (no dependencies)
+    Target 'Recto' in project 'Recto' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk /Users/kyle/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/macosx26.4-25E251-30f9ca8789b706f8bd3fc906a70d770f.sdkstatcache
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/Recto.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk -o /Users/kyle/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/macosx26.4-25E251-30f9ca8789b706f8bd3fc906a70d770f.sdkstatcache
+
+CodeSign /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/MacOS/Recto.debug.dylib (in target 'Recto' from project 'Recto')
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/MacOS/Recto.debug.dylib
+/Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/MacOS/Recto.debug.dylib: replacing existing signature
+
+CodeSign /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/MacOS/__preview.dylib (in target 'Recto' from project 'Recto')
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/MacOS/__preview.dylib
+/Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app/Contents/MacOS/__preview.dylib: replacing existing signature
+
+CodeSign /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app (in target 'Recto' from project 'Recto')
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Intermediates.noindex/Recto.build/Debug/Recto.build/Recto.app.xcent --timestamp\=none --generate-entitlement-der /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app
+/Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app: replacing existing signature
+
+Validate /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app (in target 'Recto' from project 'Recto')
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
+    builtin-validationUtility /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+RegisterWithLaunchServices /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app (in target 'Recto' from project 'Recto')
+    cd /Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Build/Products/Debug/Recto.app
+
+2026-04-28 14:27:31.578139+0700 Recto[16873:4183977] [General] Accessibility: Not vending elements because elementWindow(25) is lower than shield(2001)
+Test Suite 'Selected tests' started at 2026-04-28 14:27:31.622.
+Test Suite 'RectoTests.xctest' started at 2026-04-28 14:27:31.623.
+Test Suite 'PermissionFlowTests' started at 2026-04-28 14:27:31.623.
+Test Case '-[RectoTests.PermissionFlowTests testCameraPermissionDeepLinkMatchesSystemSettingsURL]' started.
+Test Case '-[RectoTests.PermissionFlowTests testCameraPermissionDeepLinkMatchesSystemSettingsURL]' passed (0.001 seconds).
+Test Case '-[RectoTests.PermissionFlowTests testDeniedPermissionMovesStateMachineToPermissionFailed]' started.
+Test Case '-[RectoTests.PermissionFlowTests testDeniedPermissionMovesStateMachineToPermissionFailed]' passed (0.002 seconds).
+Test Case '-[RectoTests.PermissionFlowTests testLifecycleRemovesObserverFromProvidedCenterOnDeinit]' started.
+Test Case '-[RectoTests.PermissionFlowTests testLifecycleRemovesObserverFromProvidedCenterOnDeinit]' passed (0.001 seconds).
+Test Case '-[RectoTests.PermissionFlowTests testRecoverPermissionFromPermissionFailedMovesStateToInactive]' started.
+Test Case '-[RectoTests.PermissionFlowTests testRecoverPermissionFromPermissionFailedMovesStateToInactive]' passed (0.001 seconds).
+Test Case '-[RectoTests.PermissionFlowTests testRecoverPermissionPublishesInactiveSnapshot]' started.
+Test Case '-[RectoTests.PermissionFlowTests testRecoverPermissionPublishesInactiveSnapshot]' passed (0.003 seconds).
+Test Suite 'PermissionFlowTests' passed at 2026-04-28 14:27:31.632.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'RectoTests.xctest' passed at 2026-04-28 14:27:31.632.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
+Test Suite 'Selected tests' passed at 2026-04-28 14:27:31.633.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.011) seconds
+2026-04-28 14:27:31.924 xcodebuild[16841:4183706] [MT] IDETestOperationsObserverDebug: 1.203 elapsed -- Testing started completed.
+2026-04-28 14:27:31.924 xcodebuild[16841:4183706] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-04-28 14:27:31.924 xcodebuild[16841:4183706] [MT] IDETestOperationsObserverDebug: 1.203 sec, +1.203 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/kyle/Library/Developer/Xcode/DerivedData/Recto-hdybaqmxapmfweeqibmmudimnbbc/Logs/Test/Test-Recto-2026.04.28_14-27-29-+0700.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

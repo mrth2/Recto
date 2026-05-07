@@ -1,0 +1,9 @@
+xcodebuild test -project Recto.xcodeproj -scheme Recto -destination 'platform=macOS' -only-testing:RectoTests/NormalizerTests -only-testing:RectoTests/DriftCalculatorTests
+
+RED evidence (expected failure before implementation completed):
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/NormalizerTests.swift:23:35: error: value of type 'NormalizedLandmarks' has no member 'confidences'
+/Users/kyle/Workspace/Recto/.worktrees/recto-mvp-implementation/RectoTests/Pipeline/DriftCalculatorTests.swift:25:26: error: extra argument 'confidences' in call
+Testing failed:
+    Value of type 'NormalizedLandmarks' has no member 'confidences'
+    Extra argument 'confidences' in call
+** TEST FAILED **

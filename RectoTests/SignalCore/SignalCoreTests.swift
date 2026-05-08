@@ -93,7 +93,7 @@ final class SignalCoreTests: XCTestCase {
         XCTAssertFalse(preBaseline.hasBaseline)
         XCTAssertNil(preBaseline.driftPercent)
 
-        let result: SignalBaselineResult = await core.setBaseline()
+        let result = await core.setBaseline()
         guard case .success(let profile) = result else {
             return XCTFail("Expected successful baseline capture")
         }
@@ -112,7 +112,7 @@ final class SignalCoreTests: XCTestCase {
         _ = await core.process(rawLandmarks: [
             SignalLandmarkSample(id: .nose, point: CGPoint(x: 0.5, y: 0.8), confidence: 0.95)
         ])
-        let result: SignalBaselineResult = await core.setBaseline()
+        let result = await core.setBaseline()
 
         guard case .rejected(let snapshot) = result else {
             return XCTFail("Expected rejected baseline capture")

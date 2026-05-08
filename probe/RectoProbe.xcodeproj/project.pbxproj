@@ -7,18 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B1000101 /* SharedSignalModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000101 /* SharedSignalModels.swift */; };
+		B1000102 /* SharedPoseSignalProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000102 /* SharedPoseSignalProcessor.swift */; };
+		B1000103 /* SharedSignalCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2000103 /* SharedSignalCore.swift */; };
 		A1000001 /* RectoProbeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001 /* RectoProbeApp.swift */; };
 		A1000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002 /* ContentView.swift */; };
 		A1000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2000003 /* Assets.xcassets */; };
 		A1000010 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000010 /* CameraPreviewView.swift */; };
 		A1000011 /* CaptureSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000011 /* CaptureSession.swift */; };
 		A1000012 /* DebugOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000012 /* DebugOverlayView.swift */; };
-		A1000013 /* PoseSignalProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000013 /* PoseSignalProcessor.swift */; };
 		A1000014 /* ProbeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000014 /* ProbeViewModel.swift */; };
 		A1000015 /* VisionProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000015 /* VisionProcessor.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B2000101 /* SharedSignalModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Recto/SignalCore/SignalModels.swift; sourceTree = SOURCE_ROOT; };
+		B2000102 /* SharedPoseSignalProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Recto/SignalCore/PoseSignalProcessor.swift; sourceTree = SOURCE_ROOT; };
+		B2000103 /* SharedSignalCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../Recto/SignalCore/SignalCore.swift; sourceTree = SOURCE_ROOT; };
 		A2000000 /* RectoProbe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RectoProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000001 /* RectoProbeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectoProbeApp.swift; sourceTree = "<group>"; };
 		A2000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -28,7 +33,6 @@
 		A2000010 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
 		A2000011 /* CaptureSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSession.swift; sourceTree = "<group>"; };
 		A2000012 /* DebugOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugOverlayView.swift; sourceTree = "<group>"; };
-		A2000013 /* PoseSignalProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseSignalProcessor.swift; sourceTree = "<group>"; };
 		A2000014 /* ProbeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProbeViewModel.swift; sourceTree = "<group>"; };
 		A2000015 /* VisionProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionProcessor.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -52,7 +56,6 @@
 				A2000010 /* CameraPreviewView.swift */,
 				A2000011 /* CaptureSession.swift */,
 				A2000012 /* DebugOverlayView.swift */,
-				A2000013 /* PoseSignalProcessor.swift */,
 				A2000014 /* ProbeViewModel.swift */,
 				A2000015 /* VisionProcessor.swift */,
 				A2000003 /* Assets.xcassets */,
@@ -74,8 +77,19 @@
 			isa = PBXGroup;
 			children = (
 				A4000000 /* RectoProbe */,
+				B4000100 /* SharedSignalCore */,
 				A4000001 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		B4000100 /* SharedSignalCore */ = {
+			isa = PBXGroup;
+			children = (
+				B2000103 /* SharedSignalCore.swift */,
+				B2000101 /* SharedSignalModels.swift */,
+				B2000102 /* SharedPoseSignalProcessor.swift */,
+			);
+			name = SharedSignalCore;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -148,11 +162,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1000001 /* RectoProbeApp.swift in Sources */,
+				B1000103 /* SharedSignalCore.swift in Sources */,
+				B1000101 /* SharedSignalModels.swift in Sources */,
+				B1000102 /* SharedPoseSignalProcessor.swift in Sources */,
 				A1000002 /* ContentView.swift in Sources */,
 				A1000010 /* CameraPreviewView.swift in Sources */,
 				A1000011 /* CaptureSession.swift in Sources */,
 				A1000012 /* DebugOverlayView.swift in Sources */,
-				A1000013 /* PoseSignalProcessor.swift in Sources */,
 				A1000014 /* ProbeViewModel.swift in Sources */,
 				A1000015 /* VisionProcessor.swift in Sources */,
 			);

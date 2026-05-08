@@ -1,7 +1,8 @@
 #if DEBUG
 import SwiftUI
+
 struct DebugOverlayView: View {
-    let landmarks: [LandmarkSample]
+    let landmarks: [SignalLandmarkSample]
 
     var body: some View {
         GeometryReader { geometry in

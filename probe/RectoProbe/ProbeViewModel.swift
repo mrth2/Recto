@@ -6,10 +6,10 @@ import Foundation
 final class ProbeViewModel: ObservableObject {
     @Published var previewSession: AVCaptureSession?
     @Published var smoothedDrift: Float?
-    @Published var confidence: ConfidenceBand = .low
+    @Published var confidence: SignalConfidenceBand = .low
     @Published var hasBaseline = false
     @Published var baselineQuality: Float = 0
-    @Published var rawLandmarks: [LandmarkSample] = []
+    @Published var rawLandmarks: [SignalLandmarkSample] = []
     @Published var statusMessage: String?
     @Published var errorMessage: String?
 
@@ -27,7 +27,8 @@ final class ProbeViewModel: ObservableObject {
     }
 
     private let captureSession = CaptureSession()
-    private let pipeline = ProbeProcessingPipeline()
+    private let visionProcessor = VisionProcessor()
+    private let signalCore = PoseSignalCore()
 
     func start() {
         Task {
@@ -35,6 +36,15 @@ final class ProbeViewModel: ObservableObject {
             let granted = await requestCameraAccess()
             guard granted else {
                 errorMessage = "Camera access is required for the probe"
+                apply(SignalSnapshot(
+                    driftPercent: smoothedDrift,
+                    confidence: .low,
+                    hasBaseline: hasBaseline,
+                    baselineQuality: hasBaseline ? baselineQuality : nil,
+                    status: .permissionDenied,
+                    debugLandmarks: rawLandmarks,
+                    message: nil
+                ))
                 return
             }
 
@@ -45,8 +55,9 @@ final class ProbeViewModel: ObservableObject {
                             finish()
                             return
                         }
-                        let metrics = await self.pipeline.process(sampleBuffer: sampleBuffer)
-                        await self.apply(metrics)
+                        let rawLandmarks = await self.visionProcessor.process(sampleBuffer: sampleBuffer)
+                        let snapshot = await self.signalCore.process(rawLandmarks: rawLandmarks)
+                        await self.apply(snapshot)
                         finish()
                     }
                 }
@@ -55,6 +66,16 @@ final class ProbeViewModel: ObservableObject {
             } catch {
                 let message = (error as? LocalizedError)?.errorDescription ?? "Camera setup failed"
                 errorMessage = message
+                let status: SignalStatus = message == "Front camera unavailable" ? .cameraUnavailable : .cameraUnavailable
+                apply(SignalSnapshot(
+                    driftPercent: smoothedDrift,
+                    confidence: .low,
+                    hasBaseline: hasBaseline,
+                    baselineQuality: hasBaseline ? baselineQuality : nil,
+                    status: status,
+                    debugLandmarks: rawLandmarks,
+                    message: message
+                ))
                 print("Camera setup failed: \(error)")
             }
         }
@@ -62,25 +83,32 @@ final class ProbeViewModel: ObservableObject {
 
     func setBaseline() {
         Task {
-            let result = await pipeline.captureBaseline()
+            let result = await signalCore.setBaseline()
             switch result {
             case .success(let profile):
                 hasBaseline = true
                 baselineQuality = profile.quality
                 smoothedDrift = nil
                 statusMessage = String(format: "baseline set (quality %.2f)", profile.quality)
-            case .failure:
-                // Do not clear hasBaseline — an existing baseline in the pipeline remains valid.
-                statusMessage = "signal too weak, adjust framing"
+            case .rejected(let snapshot):
+                apply(snapshot)
             }
         }
     }
 
-    private func apply(_ metrics: ProbeMetrics) {
-        smoothedDrift = metrics.smoothedDrift
-        confidence = metrics.confidence
-        rawLandmarks = metrics.rawLandmarks
-        statusMessage = metrics.statusMessage
+    private func apply(_ snapshot: SignalSnapshot) {
+        smoothedDrift = snapshot.driftPercent
+        confidence = snapshot.confidence
+        hasBaseline = snapshot.hasBaseline
+        baselineQuality = snapshot.baselineQuality ?? 0
+        rawLandmarks = snapshot.debugLandmarks
+        if let message = snapshot.message {
+            statusMessage = message
+        } else if snapshot.status == .weakSignal && !snapshot.hasBaseline {
+            statusMessage = "waiting for shoulders"
+        } else if snapshot.status == .ready {
+            statusMessage = nil
+        }
     }
 
     private func requestCameraAccess() async -> Bool {
@@ -98,44 +126,5 @@ final class ProbeViewModel: ObservableObject {
         @unknown default:
             return false
         }
-    }
-}
-
-actor ProbeProcessingPipeline {
-    enum BaselineCaptureResult: Sendable {
-        case success(BaselineProfile)
-        case failure
-    }
-
-    private let visionProcessor = VisionProcessor()
-    private let signalProcessor = PoseSignalProcessor()
-    private var latestGuardedFrame: PoseSignalProcessor.GuardedFrame?
-    private var baseline: BaselineProfile?
-    private var driftState = PoseSignalProcessor.DriftState()
-
-    func process(sampleBuffer: CMSampleBuffer) async -> ProbeMetrics {
-        let rawLandmarks = await visionProcessor.process(sampleBuffer: sampleBuffer)
-        let guardedFrame = signalProcessor.guardAndNormalize(rawLandmarks)
-        latestGuardedFrame = guardedFrame
-
-        guard let baseline else {
-            return signalProcessor.metricsWithoutBaseline(rawLandmarks: rawLandmarks, guardedFrame: guardedFrame)
-        }
-
-        return signalProcessor.metricsWithBaseline(
-            rawLandmarks: rawLandmarks,
-            guardedFrame: guardedFrame,
-            baseline: baseline,
-            driftState: &driftState
-        )
-    }
-
-    func captureBaseline() -> BaselineCaptureResult {
-        guard let latestGuardedFrame, let profile = signalProcessor.makeBaseline(from: latestGuardedFrame) else {
-            return .failure
-        }
-        baseline = profile
-        driftState.reset()
-        return .success(profile)
     }
 }

@@ -1,4 +1,5 @@
 import AppKit
+import OSLog
 import Sparkle
 import SwiftUI
 
@@ -11,6 +12,7 @@ enum AppServices {
 @main
 struct RectoApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.recto.app", category: "RectoApp")
     @StateObject private var settingsViewModel = SettingsViewModel(
         store: AppServices.settingsStore,
         updaterController: AppServices.updaterController
@@ -24,6 +26,12 @@ struct RectoApp: App {
                 onOpenPrivacySettings: { NSWorkspace.shared.open(CameraPermission.systemSettingsURL) },
                 onCheckForUpdates: { AppServices.updaterController.checkForUpdates(nil) }
             )
+            .onAppear {
+                logger.info("Settings scene appeared")
+            }
+            .onDisappear {
+                logger.info("Settings scene disappeared")
+            }
         }
     }
 }

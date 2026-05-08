@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct CalibrationWindow: View {
-    @StateObject var viewModel: CalibrationViewModel
+    @ObservedObject var viewModel: CalibrationViewModel
 
     var body: some View {
         HStack(spacing: 16) {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsWindow: View {
-    @StateObject var viewModel: SettingsViewModel
+    @ObservedObject var viewModel: SettingsViewModel
     let onRecalibrate: () -> Void
     let onOpenPrivacySettings: () -> Void
     let onCheckForUpdates: () -> Void

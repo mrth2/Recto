@@ -73,6 +73,9 @@ final class SignalCoreTests: XCTestCase {
             baseline: baseline,
             driftState: &driftState
         )
+        XCTAssertEqual(valid.status, .ready)
+        XCTAssertNotNil(valid.driftPercent)
+
         let weak = processor.metricsWithBaseline(
             rawLandmarks: [SignalLandmarkSample(id: .nose, point: CGPoint(x: 0.4, y: 0.6), confidence: 0.95)],
             guardedFrame: nil,

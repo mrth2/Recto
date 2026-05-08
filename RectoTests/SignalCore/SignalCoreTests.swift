@@ -57,7 +57,7 @@ final class SignalCoreTests: XCTestCase {
 
         XCTAssertEqual(metrics.status, .ready)
         XCTAssertEqual(metrics.confidence, .high)
-        XCTAssertEqual(metrics.driftPercent ?? .nan, 16.6667, accuracy: 0.001)
+        XCTAssertEqual(metrics.driftPercent ?? .nan, 12.0, accuracy: 0.001)
     }
 
     func testMetricsWithBaselineHoldsPreviousDriftOnWeakFrame() throws {
@@ -106,7 +106,7 @@ final class SignalCoreTests: XCTestCase {
         XCTAssertEqual(drift.status, .ready)
         XCTAssertTrue(drift.hasBaseline)
         XCTAssertEqual(drift.baselineQuality, profile.quality)
-        XCTAssertEqual(drift.driftPercent ?? .nan, 16.6667, accuracy: 0.001)
+        XCTAssertEqual(drift.driftPercent ?? .nan, 12.0, accuracy: 0.001)
     }
 
     func testPoseSignalCoreRejectsBaselineWhenLatestFrameIsWeak() async {

@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		ABCDEF000000000000000101 /* SignalModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000001 /* SignalModels.swift */; };
+		ABCDEF000000000000000102 /* PoseSignalProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000002 /* PoseSignalProcessor.swift */; };
+		ABCDEF000000000000000103 /* SignalCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000003 /* SignalCore.swift */; };
+		ABCDEF000000000000000104 /* SignalCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000004 /* SignalCoreTests.swift */; };
 		1FC8A4B3484B3CEF13B1375A /* MenuBarIconState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AFBF0B14BEB06EF8029A863 /* MenuBarIconState.swift */; };
 		1FC8A4B3484B3CEF13B1375B /* MenuBarIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AFBF0B14BEB06EF8029A864 /* MenuBarIconView.swift */; };
 		1D1A9A6623144B2E8F9A1001 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A9A6623144B2E8F9A0001 /* OnboardingViewModel.swift */; };
@@ -79,6 +83,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		ABCDEF000000000000000001 /* SignalModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalModels.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000002 /* PoseSignalProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseSignalProcessor.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000003 /* SignalCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalCore.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000004 /* SignalCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalCoreTests.swift; sourceTree = "<group>"; };
 		19F5005FCBEE12526EB551B1 /* RectoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectoApp.swift; sourceTree = "<group>"; };
 		1AA1BB2CC3DD4EE5FF667700 /* MenuBarIconSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIconSnapshotTests.swift; sourceTree = "<group>"; };
 		1AA1BB2CC3DD4EE5FF667710 /* PopoverSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverSnapshotTests.swift; sourceTree = "<group>"; };
@@ -387,6 +395,7 @@
 			isa = PBXGroup;
 			children = (
 				C6E84964582890C331870E12 /* Info.plist */,
+				ABCDEF000000000000000010 /* SignalCore */,
 				9D25A0DED0235DA6489DA415 /* App */,
 				A2EA7579364A0669EB3254D9 /* Sensing */,
 				CC77EC0E3255A67B7B5A8BA5 /* Pipeline */,
@@ -415,6 +424,7 @@
 			isa = PBXGroup;
 			children = (
 				ADF77D9517D96D173BD6EF8C /* AppBootstrapTests.swift */,
+				ABCDEF000000000000000011 /* SignalCore */,
 				A11B22C33D44E55F66778892 /* App */,
 				D3E9D8A4690042D68B11B57D /* Fixtures */,
 				AD62D6D5A387760DA5875A6B /* Pipeline */,
@@ -425,6 +435,24 @@
 				D7E1A31A4B1C4D5590AFA320 /* Sensing */,
 			);
 			path = RectoTests;
+			sourceTree = "<group>";
+		};
+		ABCDEF000000000000000010 /* SignalCore */ = {
+			isa = PBXGroup;
+			children = (
+				ABCDEF000000000000000003 /* SignalCore.swift */,
+				ABCDEF000000000000000001 /* SignalModels.swift */,
+				ABCDEF000000000000000002 /* PoseSignalProcessor.swift */,
+			);
+			path = SignalCore;
+			sourceTree = "<group>";
+		};
+		ABCDEF000000000000000011 /* SignalCore */ = {
+			isa = PBXGroup;
+			children = (
+				ABCDEF000000000000000004 /* SignalCoreTests.swift */,
+			);
+			path = SignalCore;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -513,6 +541,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AC071FC0AF024D8DF07E1585 /* AppBootstrapTests.swift in Sources */,
+				ABCDEF000000000000000104 /* SignalCoreTests.swift in Sources */,
 				A11B22C33D44E55F66778891 /* PermissionFlowTests.swift in Sources */,
 				1C0A9D6623144B2E8F9A1002 /* CalibrationViewModelTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4B51 /* BaselineStoreTests.swift in Sources */,
@@ -539,6 +568,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D4E5F60718293A4B61 /* AppPaths.swift in Sources */,
+				ABCDEF000000000000000103 /* SignalCore.swift in Sources */,
+				ABCDEF000000000000000101 /* SignalModels.swift in Sources */,
+				ABCDEF000000000000000102 /* PoseSignalProcessor.swift in Sources */,
 				8219D45F59AF204BC7A4D6B2 /* BaselineProfile.swift in Sources */,
 				A1B2C3D4E5F60718293A4B62 /* BaselineStore.swift in Sources */,
 				B11B22C33D44E55F66778891 /* CameraPermission.swift in Sources */,

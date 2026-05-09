@@ -29,6 +29,19 @@ final class SignalCoreTests: XCTestCase {
         XCTAssertEqual(frame.confidenceBand, .high)
     }
 
+    func testGuardAndNormalizeRotatesToShoulderAlignedFrame() throws {
+        let processor = PoseSignalProcessor()
+
+        let frame = try XCTUnwrap(processor.guardAndNormalize([
+            SignalLandmarkSample(id: .leftShoulder, point: CGPoint(x: 0.3, y: 0.2), confidence: 0.95),
+            SignalLandmarkSample(id: .rightShoulder, point: CGPoint(x: 0.7, y: 0.3), confidence: 0.95),
+            SignalLandmarkSample(id: .nose, point: CGPoint(x: 0.46, y: 0.62), confidence: 0.95)
+        ]))
+
+        XCTAssertEqual(frame.normalizedLandmarks[.leftShoulder]?.point.y ?? .nan, 0, accuracy: 0.0001)
+        XCTAssertEqual(frame.normalizedLandmarks[.rightShoulder]?.point.y ?? .nan, 0, accuracy: 0.0001)
+    }
+
     func testMakeBaselineRejectsWeakAverageConfidence() throws {
         let processor = PoseSignalProcessor()
 

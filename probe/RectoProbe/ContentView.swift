@@ -7,13 +7,11 @@ struct ContentView: View {
         ZStack {
             Color.black
 
-            CameraPreviewView(session: viewModel.previewSession)
+            CameraPreviewView(
+                session: viewModel.previewSession,
+                landmarks: viewModel.rawLandmarks
+            )
                 .frame(maxWidth: CGFloat.infinity, maxHeight: CGFloat.infinity)
-
-            #if DEBUG
-            DebugOverlayView(landmarks: viewModel.rawLandmarks)
-                .frame(maxWidth: CGFloat.infinity, maxHeight: CGFloat.infinity)
-            #endif
 
             VStack {
                 Spacer()
@@ -31,6 +29,12 @@ struct ContentView: View {
                         Text(status)
                             .font(.system(size: 13, design: .monospaced))
                             .foregroundColor(.yellow)
+                    }
+
+                    if let error = viewModel.errorMessage {
+                        Text(error)
+                            .font(.system(size: 13, design: .monospaced))
+                            .foregroundColor(.red)
                     }
 
                     Button("Set Baseline") {

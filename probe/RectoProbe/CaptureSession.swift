@@ -29,10 +29,27 @@ actor CaptureSession {
         session.beginConfiguration()
         session.sessionPreset = .vga640x480
 
-        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front) else {
+        let discovery = AVCaptureDevice.DiscoverySession(
+            deviceTypes: [.builtInWideAngleCamera, .external],
+            mediaType: .video,
+            position: .unspecified
+        )
+
+        let preferredFront = discovery.devices.first { $0.position == .front }
+        let camera = preferredFront
+            ?? discovery.devices.first
+            ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front)
+            ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .unspecified)
+            ?? AVCaptureDevice.default(for: .video)
+
+        guard let camera else {
             session.commitConfiguration()
             throw CaptureSessionError.frontCameraUnavailable
         }
+
+        #if DEBUG
+        print("CaptureSession selected camera: \(camera.localizedName) [\(camera.uniqueID)] position=\(camera.position.rawValue)")
+        #endif
 
         guard let input = try? AVCaptureDeviceInput(device: camera), session.canAddInput(input) else {
             session.commitConfiguration()

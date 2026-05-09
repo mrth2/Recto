@@ -42,15 +42,21 @@ struct PoseSignalProcessor: Sendable {
             y: (leftShoulder.point.y + rightShoulder.point.y) / 2
         )
 
+        let shoulderAngle = atan2(rightShoulder.point.y - leftShoulder.point.y, rightShoulder.point.x - leftShoulder.point.x)
+
         var normalized: [SignalLandmarkID: SignalNormalizedLandmark] = [:]
         for sample in rawLandmarks {
             let isShoulder = sample.id == .leftShoulder || sample.id == .rightShoulder
             guard isShoulder || sample.confidence > eligibleLandmarkConfidenceMinimum else { continue }
+
+            let translated = CGPoint(
+                x: (sample.point.x - midpoint.x) / shoulderDistance,
+                y: (sample.point.y - midpoint.y) / shoulderDistance
+            )
+            let aligned = rotate(translated, by: -shoulderAngle)
+
             normalized[sample.id] = SignalNormalizedLandmark(
-                point: CGPoint(
-                    x: (sample.point.x - midpoint.x) / shoulderDistance,
-                    y: (sample.point.y - midpoint.y) / shoulderDistance
-                ),
+                point: aligned,
                 confidence: sample.confidence
             )
         }
@@ -165,5 +171,14 @@ struct PoseSignalProcessor: Sendable {
 
     private func distance(_ a: CGPoint, _ b: CGPoint) -> CGFloat {
         hypot(a.x - b.x, a.y - b.y)
+    }
+
+    private func rotate(_ point: CGPoint, by angle: CGFloat) -> CGPoint {
+        let cosAngle = cos(angle)
+        let sinAngle = sin(angle)
+        return CGPoint(
+            x: point.x * cosAngle - point.y * sinAngle,
+            y: point.x * sinAngle + point.y * cosAngle
+        )
     }
 }

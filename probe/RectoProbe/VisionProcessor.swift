@@ -15,7 +15,7 @@ actor VisionProcessor {
 
     func process(sampleBuffer: CMSampleBuffer) async -> [SignalLandmarkSample] {
         let request = VNDetectHumanBodyPoseRequest()
-        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer, orientation: .leftMirrored, options: [:])
+        let handler = VNImageRequestHandler(cmSampleBuffer: sampleBuffer, orientation: .up, options: [:])
 
         do {
             try handler.perform([request])

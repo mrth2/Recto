@@ -3,3 +3,10 @@
 .copilot/
 .DS_Store
 .worktrees/
+
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+build/
+DerivedData/
+*.xcuserstate

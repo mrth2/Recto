@@ -29,9 +29,13 @@ final class ProbeViewModel: ObservableObject {
     private let captureSession = CaptureSession()
     private let visionProcessor = VisionProcessor()
     private let signalCore = PoseSignalCore()
+    private var hasReceivedFrame = false
+    private var noFrameWatchdog: Task<Void, Never>?
 
     func start() {
         Task {
+            noFrameWatchdog?.cancel()
+            hasReceivedFrame = false
             errorMessage = nil
             let granted = await requestCameraAccess()
             guard granted else {
@@ -55,6 +59,7 @@ final class ProbeViewModel: ObservableObject {
                             finish()
                             return
                         }
+                        await self.markFrameReceivedIfNeeded()
                         let rawLandmarks = await self.visionProcessor.process(sampleBuffer: sampleBuffer)
                         let snapshot = await self.signalCore.process(rawLandmarks: rawLandmarks)
                         await self.apply(snapshot)
@@ -63,6 +68,8 @@ final class ProbeViewModel: ObservableObject {
                 }
                 previewSession = configuredSession
                 await captureSession.start()
+                statusMessage = "camera started, waiting for frames"
+                startNoFrameWatchdog()
             } catch {
                 let message = (error as? LocalizedError)?.errorDescription ?? "Camera setup failed"
                 errorMessage = message
@@ -78,6 +85,28 @@ final class ProbeViewModel: ObservableObject {
                 ))
                 print("Camera setup failed: \(error)")
             }
+        }
+    }
+
+    private func startNoFrameWatchdog() {
+        noFrameWatchdog?.cancel()
+        noFrameWatchdog = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            guard let self else { return }
+            guard !Task.isCancelled else { return }
+            if !hasReceivedFrame {
+                errorMessage = "camera opened but no frames received"
+                statusMessage = "camera stream stalled"
+            }
+        }
+    }
+
+    private func markFrameReceivedIfNeeded() {
+        if !hasReceivedFrame {
+            hasReceivedFrame = true
+            noFrameWatchdog?.cancel()
+            errorMessage = nil
+            statusMessage = "camera live"
         }
     }
 
